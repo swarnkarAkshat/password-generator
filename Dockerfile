@@ -1,16 +1,24 @@
 # Build stage
-FROM node:20-alpine AS build
+FROM node:20-alpine AS builder
+
 WORKDIR /app
+
+# Install dependencies
 COPY package*.json ./
 RUN npm install
+
+# Build the application
 COPY . .
 RUN npm run build
 
 # Production stage
 FROM nginx:alpine
-# Copy built assets from build stage to nginx serve directory
-COPY --from=build /app/dist /usr/share/nginx/html
-# Update nginx configuration to support React Router natively if needed (optional for simple apps)
+
+# Copy built assets to Nginx serve directory
+COPY --from=builder /app/dist /usr/share/nginx/html
+
 # Expose port 80
 EXPOSE 80
+
+# Run Nginx
 CMD ["nginx", "-g", "daemon off;"]
