@@ -1,0 +1,271 @@
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.background-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.top-left {
+  top: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: rgba(138, 43, 226, 0.4); /* Blue violet */
+}
+
+.bottom-right {
+  bottom: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: rgba(0, 212, 255, 0.3); /* Cyan */
+}
+
+/* Glassmorphism Card styling */
+.pg-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(30, 30, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2.5rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pg-title {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  background: linear-gradient(90deg, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pg-output-container {
+  display: flex;
+  background: rgba(15, 15, 20, 0.8);
+  border-radius: 12px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.pg-output {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: #a78bfa;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.75rem;
+  outline: none;
+  width: 100%;
+}
+
+.pg-output::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.pg-copy-btn {
+  background: rgba(138, 43, 226, 0.2);
+  color: #e9d5ff;
+  border: 1px solid rgba(138, 43, 226, 0.5);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pg-copy-btn:hover {
+  background: rgba(138, 43, 226, 0.4);
+  color: #fff;
+}
+
+.pg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pg-length-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pg-length-control label {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pg-length-val {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.pg-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.pg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #a78bfa;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+}
+
+.pg-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.pg-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pg-checkbox-label {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.pg-checkbox-label:hover {
+  color: #fff;
+}
+
+.pg-checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.pg-checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.pg-checkbox-label:hover input ~ .pg-checkmark {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.pg-checkbox-label input:checked ~ .pg-checkmark {
+  background-color: #a78bfa;
+  border-color: #a78bfa;
+}
+
+.pg-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.pg-checkbox-label input:checked ~ .pg-checkmark:after {
+  display: block;
+}
+
+.pg-checkbox-label .pg-checkmark:after {
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.pg-generate-btn {
+  background: linear-gradient(135deg, #8a2be2 0%, #4a00e0 100%);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.5rem;
+}
+
+.pg-generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.6);
+}
+
+.pg-generate-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pg-generate-btn:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+  cursor: not-allowed;
+}
